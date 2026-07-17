@@ -1,0 +1,342 @@
+/* Quiz Results SCSS - Exact User CSS Specs & Single Page Mobile Fit */
+ion-content {
+  --background: linear-gradient(180deg, #FBF9FF 0%, #F9F5EA 100%) !important;
+  --overflow: hidden;
+}
+
+.score-card-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  max-height: 100vh;
+  position: relative;
+  padding: calc(env(safe-area-inset-top, 24px) + 12px) 22px calc(20px + env(safe-area-inset-bottom)) 22px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #FBF9FF 0%, #F9F5EA 100%);
+  gap: min(12px, 1.2vh);
+  overflow: hidden;
+}
+
+/* Title Frame (Frame 45) */
+.title-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.badge-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.sparkles-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.badge-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 18px;
+  color: #7E45F1;
+}
+
+.main-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 30px;
+  color: #191731;
+  margin: 0;
+}
+
+.main-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: #666680;
+  margin: 0;
+}
+
+/* Quiz Score Overview Box (Frame 17) */
+.quiz-score-box {
+  background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+  border-radius: 22px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: min(108px, 14vh);
+  min-height: 96px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.score-main-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 13px;
+  color: #D6C5FA;
+}
+
+.stats-fraction {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 34px;
+  color: #FFFFFF;
+}
+
+.fraction-divider {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 2px;
+}
+
+.stats-pct {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 13px;
+  color: #D6C5FA;
+}
+
+/* Frame 7: Trophy Circle Box */
+.trophy-circle-box {
+  width: min(54px, 6.5vh);
+  height: min(54px, 6.5vh);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.trophy-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Progress Track (Group 3 / Rectangle 3 & 4) */
+.score-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.score-progress-fill {
+  height: 100%;
+  background: #F8BC2C;
+  border-radius: 20px;
+  transition: width 0.8s ease-out;
+}
+
+/* Subject Breakdown Section (Frame 48) */
+.breakdown-section-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  flex: 1;
+  gap: min(4px, 0.4vh);
+  overflow: hidden;
+  margin: min(2px, 0.3vh) 0;
+}
+
+.breakdown-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 16px;
+  color: #666680;
+  margin: 0 0 2px 2px;
+  flex-shrink: 0;
+}
+
+/* Subject Breakdown Cards (Frame 17, 42, 43, 44, 45) */
+.subject-breakdown-card {
+  background: #FFFFFF;
+  border: 1px solid #E4E3F0;
+  filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1));
+  border-radius: 14px;
+  padding: 0 12px;
+  height: min(44px, 5vh);
+  min-height: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+}
+
+.subject-card-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subject-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 15px;
+  color: #191731;
+}
+
+.subject-score {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 15px;
+  color: #666680;
+}
+
+/* Group 3 / Rectangle 3 & 4 inside subject card */
+.subject-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.subject-progress-fill {
+  height: 100%;
+  background: #09A909;
+  border-radius: 20px;
+  transition: width 0.6s ease-out;
+}
+
+/* Need Focus On Card (Frame 17 at bottom) */
+.focus-alert-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px rgba(126, 69, 241, 0.25);
+  border-radius: 16px;
+  padding: 0 16px;
+  height: min(46px, 5.5vh);
+  min-height: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.focus-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.target-circle-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.target-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.focus-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  color: #7E45F1;
+}
+
+.focus-list-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  color: #191731;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer Action Button (Frame 14 / Button) */
+.footer-actions-frame {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: min(6px, 0.8vh);
+}
+
+.btn-see-study-plan {
+  width: 100%;
+  height: min(56px, 6.8vh);
+  min-height: 48px;
+  --background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+  --border-radius: 28px;
+  --box-shadow: 0px 10px 40px -12px rgba(108, 63, 200, 0.3);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  color: #FCFBFF;
+  margin: 0;
+  text-transform: none;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

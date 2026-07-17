@@ -1,0 +1,43 @@
+<ion-content [fullscreen]="true">
+  <div class="report-result-container">
+    <div class="header-row">
+      <span class="header-title">Mock Test Evaluation</span>
+    </div>
+
+    <!-- Overall Card -->
+    <div class="readiness-card">
+      <span class="card-badge">📊 PERFORMANCE SUMMARY</span>
+      <div class="score-display">
+        <h2>{{ mockData?.overallReadiness }}%</h2>
+        <span>Overall Readiness</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-col">
+          <span class="m-val">{{ mockData?.confidence }}%</span>
+          <span class="m-lbl">Confidence</span>
+        </div>
+        <div class="metric-col">
+          <span class="m-val">{{ mockData?.guesses }}</span>
+          <span class="m-lbl">Guesses Made</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Evaluation Card -->
+    <div class="ai-card">
+      <span class="ai-badge">✨ AI INSIGHT</span>
+      <div class="spinner-box" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>Analyzing test patterns...</p>
+      </div>
+      <p class="ai-text" *ngIf="!isLoading">"{{ aiEvaluation }}"</p>
+    </div>
+
+    <div class="footer-actions">
+      <ion-button class="btn-unlock" (click)="goToPaywall()">
+        Unlock Full Study Plan ✨
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

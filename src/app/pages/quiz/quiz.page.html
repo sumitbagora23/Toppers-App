@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true">
+  <div class="quiz-container">
+    
+    <!-- Frame 4: Header Back Button & Progress Bar -->
+    <div class="header-frame">
+      <button type="button" class="back-btn" (click)="goBack()" [disabled]="isLoading">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
+      
+      <div class="progress-section-block">
+        <div class="progress-text-row">
+          <span class="question-count-text">Questions {{ currentIndex + 1 }} of {{ questions.length }}</span>
+          <span class="subject-title-text">{{ questions[currentIndex].subject }}</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" [style.width.%]="((currentIndex + 1) / questions.length) * 100"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 44 & 1: Question Header & Title -->
+    <div class="question-frame">
+      <div class="badge-row">
+        <!-- lucide/sparkles -->
+        <svg class="sparkles-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path><path d="M5 3v4"></path><path d="M19 17v4"></path><path d="M3 5h4"></path><path d="M17 19h4"></path></svg>
+        <span class="badge-text">QUICK CHECK</span>
+      </div>
+      <h1 class="main-question-title">{{ questions[currentIndex].text }}</h1>
+    </div>
+
+    <!-- Frame 40: Options Stack -->
+    <div class="options-stack-frame">
+      <button 
+        *ngFor="let opt of questions[currentIndex].options; let idx = index" 
+        type="button" 
+        class="option-card-btn" 
+        [class.selected]="selectedOption === opt"
+        (click)="selectOption(opt)"
+        [disabled]="isLoading">
+        
+        <div class="letter-circle">
+          <span class="letter-char">{{ idx === 0 ? 'A' : (idx === 1 ? 'B' : (idx === 2 ? 'C' : 'D')) }}</span>
+        </div>
+        
+        <span class="option-text">{{ opt }}</span>
+      </button>
+    </div>
+
+    <!-- Frame 14: Action Footer Button -->
+    <div class="footer-actions-frame">
+      <ion-button class="btn-next-question" (click)="nextQuestion()" [disabled]="isLoading">
+        <span *ngIf="!isLoading" class="btn-content">
+          {{ currentIndex === questions.length - 1 ? 'See my score' : 'Next question' }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCFBFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </span>
+        <div class="spinner" *ngIf="isLoading"></div>
+      </ion-button>
+    </div>
+
+
+  </div>
+</ion-content>

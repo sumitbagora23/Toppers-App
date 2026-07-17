@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true">
+  <div class="mock-test-container">
+    <div class="header-row">
+      <button class="back-btn" (click)="goBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1c28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+      <span class="header-title">Adaptive Mock Test</span>
+      <span class="q-progress">{{ currentIndex + 1 }}/{{ questions.length }}</span>
+    </div>
+
+    <div class="question-card">
+      <span class="subject-tag">{{ questions[currentIndex].subject }}</span>
+      <h2 class="question-text">{{ questions[currentIndex].text }}</h2>
+
+      <div class="options-list">
+        <button 
+          *ngFor="let opt of questions[currentIndex].options" 
+          [class.selected]="selectedOption === opt"
+          class="option-btn" 
+          (click)="selectOption(opt)">
+          {{ opt }}
+        </button>
+      </div>
+
+      <!-- Guess Checkbox -->
+      <div class="guess-container" (click)="isGuessing = !isGuessing">
+        <div class="checkbox-box" [class.checked]="isGuessing">
+          <svg *ngIf="isGuessing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <span class="guess-label">I am guessing this answer</span>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <ion-button class="btn-next" (click)="nextQuestion()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Next Question</span>
+        <span *ngIf="isLoading">Submitting...</span>
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

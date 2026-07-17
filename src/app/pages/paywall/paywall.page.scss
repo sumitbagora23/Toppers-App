@@ -1,0 +1,395 @@
+/* Paywall 1 SCSS matching exact user specs */
+ion-content {
+  --background: #F7E9DF;
+}
+
+.paywall-outer-container {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  background: #F7E9DF;
+  padding: calc(env(safe-area-inset-top, 24px) + 12px) 16px calc(24px + env(safe-area-inset-bottom)) 16px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.ai-highlight {
+  color: #7E45F1;
+}
+
+.bg-gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #FFFAF6 0%, rgba(248, 238, 231, 0.1) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.top-right-bg-img {
+  position: absolute;
+  width: 241px;
+  height: 361px;
+  right: 0px;
+  top: 60px;
+  object-fit: cover;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+  border-bottom-left-radius: 40px;
+}
+
+.close-navigation-frame {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.btn-close-circle {
+  width: 34px;
+  height: 34px;
+  background: #FFFFFF;
+  box-shadow: 1px 1px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.x-icon-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.main-title-box {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  max-width: 90%;
+}
+
+.heading-1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 38px;
+  color: #191731;
+  margin: 0;
+}
+
+.heading-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 22px;
+  color: #666680;
+  margin: 0;
+}
+
+/* Frame 30: Features Card Box */
+.features-card-box {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 8px;
+  gap: 16px;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 16px;
+  box-shadow: none;
+  margin-bottom: 16px;
+  border: none;
+}
+
+.feature-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-circle-purple {
+  width: 37px;
+  height: 37px;
+  background: #F2EFFF;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feature-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.feature-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.feat-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #191731;
+}
+
+.feat-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #666680;
+}
+
+/* Frame 31: Unlocked Card Box */
+.unlocked-card-box {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.unlocked-header-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.sparkles-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.unlocked-header-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.unlocked-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #191731;
+}
+
+.unlocked-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #666680;
+}
+
+.violet-inner-box {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #F2EFFF;
+  border-radius: 20px;
+}
+
+.violet-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.violet-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-circle-white {
+  width: 35px;
+  height: 35px;
+  background: #FCFBFF;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(126, 69, 241, 0.1);
+}
+
+.small-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.violet-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.v-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #191731;
+}
+
+.v-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  color: #666680;
+}
+
+.v-line {
+  width: 90%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.violet-right-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mascot-badge-img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+/* Bottom Actions & Trust Badges */
+.bottom-actions-frame {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: auto;
+}
+
+.btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn-start-trial {
+  width: 100%;
+  height: 56px;
+  --background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+  --border-radius: 28px;
+  --box-shadow: 0px 10px 40px -12px rgba(108, 63, 200, 0.3);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #FCFBFF;
+  margin: 0;
+  text-transform: none;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trial-subtext {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #666680;
+}
+
+/* Trust Badges Row (Frame 35) */
+.trust-badges-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 342px;
+  padding: 4px 0;
+}
+
+.trust-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  flex: 1;
+}
+
+.trust-icon {
+  width: 16px;
+  height: 16px;
+  margin-bottom: 2px;
+}
+
+.trust-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  color: #191731;
+  white-space: nowrap;
+}
+
+.trust-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 9px;
+  color: #666680;
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 4px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,215 @@
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Global variables and custom styles */
+:root {
+  --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  
+  /* Primary color overrides - Brand Purple */
+  --ion-color-primary: #7000FF;
+  --ion-color-primary-rgb: 112, 0, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6200e0;
+  --ion-color-primary-tint: #7e1aff;
+
+  /* Custom colors */
+  --brand-purple-deep: #1e004a;
+  --brand-purple-light: #f3e8ff;
+  --brand-yellow: #FFD700;
+  --brand-bg-light: #FAF8F5;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--brand-bg-light) !important;
+  margin: 0;
+  padding: 0;
+}
+
+ion-app {
+  width: 100%;
+  height: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #ffffff;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+}
+
+/* Custom UI styling utilities */
+.topper-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.topper-logo {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+}
+
+.topper-logo-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* Common Purple Buttons */
+.btn-primary-topper {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+  --border-radius: 14px;
+  --box-shadow: 0 4px 16px rgba(112, 0, 255, 0.2);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  height: 52px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.btn-secondary-topper {
+  --background: var(--brand-purple-light);
+  --color: var(--ion-color-primary);
+  --border-radius: 14px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  height: 52px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+/* Onboarding Carousel Slide Styling */
+.slide-content {
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.slide-image {
+  max-height: 280px;
+  object-fit: contain;
+  margin: 30px 0;
+}
+
+.slide-title {
+  font-size: 26px;
+  color: var(--brand-purple-deep);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.slide-text {
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.5;
+  padding: 0 10px;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(112, 0, 255, 0.4);
+  }
+  70% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 20px rgba(112, 0, 255, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(112, 0, 255, 0);
+  }
+}
+
+.pulse-mic {
+  animation: pulse 2s infinite;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  display: inline-block;
+  width: 4px;
+  height: 40px;
+  background-color: #ffffff;
+  margin: 0 3px;
+  border-radius: 2px;
+  animation: wave 1.2s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; }
+.wave-bar:nth-child(6) { animation-delay: 0.5s; }
+
+/* Global override for page content background */
+ion-content:not(.splash-content):not(.chat-content) {
+  --background: var(--brand-bg-light);
+}
+
+/* Global overrides for dark theme integration */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-bg-light: #121212;
+  }
+}
+
+/* Consistent UI: Remove colored box shadows from all button elements globally */
+ion-button,
+button,
+.btn-next,
+.btn-send-otp,
+.btn-create-account,
+.btn-unlock-gold,
+.btn-start,
+.btn-quiz,
+.btn-pay {
+  --box-shadow: none !important;
+  box-shadow: none !important;
+}
+
+

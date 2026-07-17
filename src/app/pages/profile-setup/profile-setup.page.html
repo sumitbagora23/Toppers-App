@@ -1,0 +1,111 @@
+<ion-content [fullscreen]="true">
+  <div class="create-account-container">
+    
+    <!-- Frame 4: Header Logo & Brand -->
+    <div class="header-frame">
+      <div class="logo-icon-circle">
+        <img src="assets/logo.png" alt="Topper Logo" class="logo-img">
+      </div>
+      <div class="header-text-block">
+        <span class="brand-text">Topper:</span>
+        <span class="subtitle-text">AI Tutor</span>
+      </div>
+    </div>
+
+    <!-- Frame 1: Main Title Block -->
+    <div class="title-frame">
+      <h1 class="main-title">Create your account</h1>
+      <p class="main-desc">Start learning smarter with your personal AI tutor.</p>
+    </div>
+
+    <!-- Frame 40: Form Section (Name & Board) -->
+    <div class="form-section-frame">
+      
+      <!-- Full Name Input -->
+      <div class="form-group">
+        <label class="form-label">Full name</label>
+        <div class="input-pill-box">
+          <!-- lucide/user-round icon -->
+          <svg class="user-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+          <input 
+            type="text" 
+            placeholder="Enter your name" 
+            class="text-input" 
+            [(ngModel)]="name"
+            [disabled]="isLoading">
+        </div>
+      </div>
+
+      <!-- Your Board Selection -->
+      <div class="form-group">
+        <label class="form-label">Choose Your Education Board</label>
+        <div class="board-selection-row">
+          <button 
+            *ngFor="let b of boards" 
+            type="button" 
+            class="board-pill-btn" 
+            [class.selected]="board === b"
+            (click)="selectBoard(b)"
+            [disabled]="isLoading">
+            {{ b }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Frame 21: Your Class Section -->
+    <div class="class-section-frame">
+      <div class="class-header-block">
+        <div class="badge-row">
+          <!-- lucide/graduation-cap -->
+          <svg class="cap-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          <span class="badge-text">YOUR CLASS</span>
+        </div>
+        <h2 class="class-question">Which grade are you in?</h2>
+      </div>
+
+      <div class="grades-grid-box">
+        <div class="grades-row">
+          <button 
+            *ngFor="let g of ['6', '7', '8', '9']" 
+            type="button" 
+            class="grade-card-btn" 
+            [class.selected]="selectedGrade === g"
+            (click)="selectGrade(g)"
+            [disabled]="isLoading">
+            <span class="grade-num">{{ g }}</span>
+            <span class="grade-label">Grade</span>
+          </button>
+        </div>
+        <div class="grades-row">
+          <button 
+            *ngFor="let g of ['10', '11', '12']" 
+            type="button" 
+            class="grade-card-btn" 
+            [class.selected]="selectedGrade === g"
+            (click)="selectGrade(g)"
+            [disabled]="isLoading">
+            <span class="grade-num">{{ g }}</span>
+            <span class="grade-label">Grade</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 14: Action Button & Safeguard -->
+    <div class="footer-actions-frame">
+      <ion-button class="btn-create-account" (click)="saveProfile()" [disabled]="isLoading">
+        <span *ngIf="!isLoading" class="btn-content">Create account <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCFBFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+        <div class="spinner" *ngIf="isLoading"></div>
+      </ion-button>
+      
+      <!-- Safeguards Row -->
+      <div class="safeguard-footer">
+        <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span class="safeguard-text">Safe & secure. Loved by 1M+ families.</span>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

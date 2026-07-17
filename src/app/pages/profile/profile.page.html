@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true">
+  <div class="profile-container">
+    <div class="header-row">
+      <button class="back-btn" (click)="goBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1c28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+      <span class="header-title">My Profile</span>
+    </div>
+
+    <!-- Avatar block -->
+    <div class="avatar-block">
+      <div class="avatar-circle">
+        <img src="assets/robot_mascot.png" alt="Avatar" class="avatar-img" onerror="this.src='assets/logo.png'">
+      </div>
+      <h2>{{ userName }}</h2>
+      <p>{{ userPhone }}</p>
+    </div>
+
+    <!-- Info Card -->
+    <div class="info-card">
+      <div class="info-row">
+        <span class="label">Name</span>
+        <span class="value">{{ userName }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Mobile Number</span>
+        <span class="value">{{ userPhone }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Study Plan Subscription</span>
+        <span class="badge" [class.active]="isPremium">
+          {{ isPremium ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Logout Action -->
+    <div class="logout-box">
+      <button class="btn-logout" (click)="logout()">
+        Log Out
+      </button>
+    </div>
+  </div>
+</ion-content>

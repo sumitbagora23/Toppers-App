@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true">
+  <div class="onboarding-container">
+    <div class="header-actions">
+      <span class="step-indicator">{{ currentStep + 1 }}/{{ steps.length }}</span>
+      <button class="skip-btn" (click)="skip()" *ngIf="currentStep < steps.length - 1">Skip</button>
+    </div>
+
+    <!-- Slide Content -->
+    <div class="slide-wrapper">
+      <div class="illustration-container" [ngClass]="steps[currentStep].imageClass">
+        <div class="glowing-orb"></div>
+        <div class="illustration-emoji" *ngIf="!steps[currentStep].imageSrc">{{ steps[currentStep].emoji }}</div>
+        <img *ngIf="steps[currentStep].imageSrc" [src]="steps[currentStep].imageSrc" class="illustration-img" alt="Onboarding graphic">
+        
+        <!-- Render specific graphical details via CSS styling -->
+        <div class="decorations" *ngIf="!steps[currentStep].imageSrc">
+          <span class="sparkle s1">✦</span>
+          <span class="sparkle s2">✦</span>
+          <span class="bubble b1"></span>
+          <span class="bubble b2"></span>
+        </div>
+      </div>
+
+      <div class="text-content">
+        <h1 class="slide-title">{{ steps[currentStep].title }}</h1>
+        <p class="slide-text">{{ steps[currentStep].description }}</p>
+      </div>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="footer-actions">
+      <div class="dot-indicators">
+        <span *ngFor="let step of steps; let i = index" [class.active]="i === currentStep"></span>
+      </div>
+      
+      <ion-button class="btn-next" expand="block" (click)="nextStep()">
+        {{ currentStep === steps.length - 1 ? 'Get Started' : 'Next' }}
+        <ion-icon slot="end" name="arrow-forward" *ngIf="currentStep < steps.length - 1"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

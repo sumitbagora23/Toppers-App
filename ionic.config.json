@@ -1,0 +1,7 @@
+{
+  "name": "topper",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

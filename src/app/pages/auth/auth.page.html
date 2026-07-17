@@ -1,0 +1,111 @@
+<ion-content [fullscreen]="true">
+  <div class="auth-container">
+
+    <!-- Frame 4: Logo Header -->
+    <div class="header-logo-frame">
+      <div class="logo-ellipse">
+        <img src="assets/logo.png" alt="Topper Logo" class="logo-ellipse-img">
+      </div>
+      <div class="brand-text-frame">
+        <span class="brand-title-topper">Topper:</span>
+        <span class="brand-subtitle-ai">AI Tutor</span>
+      </div>
+    </div>
+
+    <!-- Phone Number Entry Section -->
+    <div class="auth-section" *ngIf="!showOtp">
+      <!-- Frame 1: Text Typography Container -->
+      <div class="typography-frame">
+        <h1 class="heading-enter">Enter Your Phone Number</h1>
+        <p class="description-verify">We'll send a one-time password to verify it's you.</p>
+      </div>
+
+      <!-- Frame 19: Input field container -->
+      <div class="phone-field-frame">
+        <label class="input-label">Enter your mobile number</label>
+        <div class="phone-input-pill">
+          <!-- Phone Icon -->
+          <svg class="phone-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span class="country-prefix">+91</span>
+          <input 
+            type="tel" 
+            placeholder="Enter number here" 
+            class="phone-text-input" 
+            [(ngModel)]="phoneNumber" 
+            maxlength="10"
+            [disabled]="isLoading">
+        </div>
+      </div>
+
+      <!-- Frame 14: Action Button & Shield banner -->
+      <div class="action-footer-frame">
+        <ion-button class="btn-send-otp" (click)="sendOtp()" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Send OTP</span>
+          <div class="spinner" *ngIf="isLoading"></div>
+        </ion-button>
+        
+        <!-- Frame 15: Safe & Secure badge -->
+        <div class="security-badge-frame">
+          <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 11 2 2 4-4"></path></svg>
+          <span class="security-text">Safe & secure. Loved by 1M+ families.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTP Verification Code Entry Section -->
+    <div class="auth-section" *ngIf="showOtp">
+      <!-- Frame 1: Text Typography Container -->
+      <div class="typography-frame">
+        <h1 class="heading-enter">Verify your number</h1>
+        <p class="description-verify">
+          Enter the 6–digit code sent to <br>
+          <span style="display: inline-flex; align-items: center; gap: 8px; margin-top: 4px;">
+            <strong class="otp-phone-bold">+91 {{ phoneNumber }}</strong>
+            <button class="edit-phone-btn" (click)="editPhoneNumber()" style="background: rgba(126, 69, 241, 0.08); border: none; outline: none; border-radius: 8px; padding: 4px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #7E45F1; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+              Change
+            </button>
+          </span>
+        </p>
+      </div>
+
+      <div class="otp-verification-wrapper">
+        <div class="otp-inputs-grid">
+          <input 
+            *ngFor="let digit of otpCode; let i = index; trackBy: trackByIndex"
+            [id]="'otp-' + i"
+            type="tel" 
+            maxlength="1" 
+            class="otp-digit-input" 
+            [(ngModel)]="otpCode[i]" 
+            (input)="otpInput($event, i)"
+            (keydown)="handleKeyDown($event, i)"
+            [disabled]="isLoading">
+        </div>
+
+        <div class="resend-timer-box">
+          <span class="resend-info" *ngIf="resendCountdown > 0">Resend code in {{ resendCountdown }}s</span>
+          <button class="resend-btn" *ngIf="resendCountdown === 0" (click)="resendOtp()" [disabled]="isLoading">Resend code</button>
+        </div>
+
+      </div>
+
+      <!-- Frame 14: Action Button & Shield banner -->
+      <div class="action-footer-frame">
+        <ion-button class="btn-send-otp" (click)="verifyOtp()" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Verify & Continue</span>
+          <div class="spinner" *ngIf="isLoading"></div>
+        </ion-button>
+        
+        <!-- Frame 15: Safe & Secure badge (OTP Specific copy) -->
+        <div class="security-badge-frame">
+          <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 11 2 2 4-4"></path></svg>
+          <span class="security-text">Your number stays private.</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Firebase Invisible reCAPTCHA container -->
+    <div id="recaptcha-container"></div>
+  </div>
+</ion-content>

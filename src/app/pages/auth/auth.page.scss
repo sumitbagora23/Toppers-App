@@ -1,0 +1,382 @@
+ion-content {
+  --background: linear-gradient(180deg, #FBF9FF 0%, #F9F5EA 100%) !important;
+}
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 24px calc(12px + env(safe-area-inset-bottom)) 24px;
+  box-sizing: border-box;
+}
+
+.back-navigation {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.back-btn {
+  background: #ffffff;
+  border: 1px solid #E2E0E8;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #191731;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Frame 4: Logo Header */
+.header-logo-frame {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 8px;
+  height: 41px;
+  margin-top: 40px; /* clear status bar */
+}
+
+.logo-ellipse {
+  width: 41px;
+  height: 41px;
+  background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+  box-shadow: 0px 10px 40px -12px rgba(108, 63, 200, 0.18);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-ellipse-img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.brand-text-frame {
+  display: flex;
+  align-items: center;
+}
+
+.brand-title-topper {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 20px;
+  background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0px 10px 40px rgba(108, 63, 200, 0.18);
+  margin-right: 4px;
+}
+
+.brand-subtitle-ai {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 23px;
+  color: #666680;
+}
+
+.auth-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+
+/* Frame 1: Text Typography Container */
+.typography-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.heading-enter {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 38px;
+  color: #191731;
+  margin: 0;
+  text-align: left;
+}
+
+.description-verify {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: #666680;
+  margin: 0;
+  text-align: left;
+
+  .otp-phone-bold {
+    color: #191731;
+    font-weight: 700;
+    font-size: 16px;
+  }
+}
+
+/* Frame 19: Input field container */
+.phone-field-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 12px;
+  width: 100%;
+  margin: 24px 0;
+}
+
+.input-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: #191731;
+}
+
+/* Frame 17: Input pill wrapper */
+.phone-input-pill {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 18px 16px;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  background: #ffffff;
+  border: 2px solid #E2E0E8;
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  
+  &:focus-within {
+    border-color: #7E45F1;
+    box-shadow: 0px 2px 8px rgba(126, 69, 241, 0.15);
+  }
+}
+
+.phone-icon-svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.country-prefix {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: #191731;
+}
+
+.phone-text-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: #666680;
+  
+  &::placeholder {
+    color: #666680;
+    opacity: 0.5;
+  }
+}
+
+/* Frame 14: Action Button & Shield banner */
+.action-footer-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.btn-send-otp {
+  width: 100%;
+  --background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+  --border-radius: 28px;
+  --box-shadow: 0px 10px 40px -12px rgba(108, 63, 200, 0.18);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  height: 56px;
+  margin: 0;
+  text-transform: none;
+}
+
+/* Frame 15: Safe & Secure badge */
+.security-badge-frame {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 0px;
+  gap: 4px;
+  width: 100%;
+  height: 15px;
+}
+
+.shield-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.security-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+  color: #666680;
+}
+
+/* OTP Code Verification grid */
+.otp-verification-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 32px 0;
+}
+
+.otp-inputs-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.otp-digit-input {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #E2E0E8;
+  border-radius: 50%;
+  background: #ffffff;
+  text-align: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #191731;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: #7E45F1;
+    box-shadow: 0 4px 16px rgba(126, 69, 241, 0.15);
+  }
+}
+
+.resend-timer-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.resend-info {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: #666680;
+}
+
+.resend-btn {
+  background: none;
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7E45F1;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.demo-bypass-box {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.demo-bypass-btn {
+  background: none;
+  border: none;
+  color: #7E45F1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 14px;
+  outline: none;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+::ng-deep .grecaptcha-badge {
+  visibility: hidden !important;
+}
+
+@media (max-height: 740px) {
+  .header-logo-frame {
+    margin-top: 16px; /* shrink top margin */
+  }
+  .typography-frame {
+    margin-top: 16px;
+    h1 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+    p {
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+  .btn-submit {
+    height: 48px;
+    font-size: 14px;
+  }
+  .disclaimer-box {
+    margin-top: 8px;
+  }
+  .auth-section {
+    margin: 8px 0;
+  }
+}

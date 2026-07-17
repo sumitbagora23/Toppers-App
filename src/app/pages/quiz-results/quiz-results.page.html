@@ -1,0 +1,87 @@
+<ion-content [fullscreen]="true">
+  <div class="score-card-container" style="position: relative; min-height: 100%;">
+    
+    <!-- Close/Cross Button -->
+    <button class="close-btn" (click)="closeResults()" style="position: absolute; right: 24px; top: 24px; background: transparent; border: none; outline: none; padding: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1c28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <!-- Frame 45: Title Header -->
+    <div class="title-frame">
+      <div class="badge-row">
+        <!-- lucide/sparkles -->
+        <svg class="sparkles-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path><path d="M5 3v4"></path><path d="M19 17v4"></path><path d="M3 5h4"></path><path d="M17 19h4"></path></svg>
+        <span class="badge-text">YOUR SCORE CARD</span>
+      </div>
+      <h1 class="main-title">Great start! {{ userName || 'Aarav' }}🎉</h1>
+      <p class="main-desc">A little polish and you'll shine.</p>
+    </div>
+
+    <!-- Frame 17: Quiz Score Overview Gradient Box -->
+    <div class="quiz-score-box">
+      <div class="score-main-row">
+        <!-- Left Side Stats -->
+        <div class="stats-col">
+          <span class="stats-label">QUIZ SCORE</span>
+          <span class="stats-fraction">{{ score }}<span class="fraction-divider">/</span>{{ total }}</span>
+          <span class="stats-pct">{{ getPercentage() }}% correct</span>
+        </div>
+        
+        <!-- Right Side Trophy Circle -->
+        <div class="trophy-circle-box">
+          <svg class="trophy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#E4E3F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path><path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"></path></svg>
+        </div>
+      </div>
+
+      <!-- Bottom Progress Bar -->
+      <div class="score-progress-track">
+        <div class="score-progress-fill" [style.width.%]="getPercentage()"></div>
+      </div>
+    </div>
+
+    <!-- Need Focus On Card (Matching Image 2 exactly) -->
+    <div class="focus-alert-card">
+      <div class="focus-left">
+        <div class="target-circle-icon">
+          <!-- lucide/target icon -->
+          <svg class="target-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        </div>
+        <span class="focus-label">NEED FOCUS ON</span>
+      </div>
+      <span class="focus-list-text">{{ getFocusSubjects() }}</span>
+    </div>
+
+    <!-- Frame 48: Subject Breakdown Section -->
+    <div class="breakdown-section-frame">
+      <h2 class="breakdown-title">SUBJECT BREAKDOWN</h2>
+      
+      <!-- List of Subjects -->
+      <div 
+        *ngFor="let metric of subjectMetrics" 
+        class="subject-breakdown-card">
+        
+        <div class="subject-card-header">
+          <span class="subject-name">{{ metric.name }}</span>
+          <span class="subject-score">{{ metric.correct }}/{{ metric.total }}</span>
+        </div>
+        
+        <div class="subject-progress-track">
+          <div 
+            class="subject-progress-fill" 
+            [class.correct]="metric.correct > 0"
+            [style.width.%]="metric.correct > 0 ? 100 : 0">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 14: Action Button -->
+    <div class="footer-actions-frame">
+      <ion-button class="btn-see-study-plan" (click)="finishQuizFlow()" [disabled]="isLoading">
+        <span *ngIf="!isLoading" class="btn-content">See my study plan <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCFBFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+        <div class="spinner" *ngIf="isLoading"></div>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

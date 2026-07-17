@@ -1,0 +1,143 @@
+<ion-content [fullscreen]="true" scroll-y="true">
+  <div class="paywall-outer-container">
+    <!-- Top Background Image & Overlay -->
+    <div class="bg-gradient-overlay"></div>
+    <img src="assets/boy_studying.jpg" alt="Student" class="top-right-bg-img" loading="lazy" onerror="this.src='assets/backpack_books.png'">
+    
+    <!-- Frame 4: Top Close Navigation Button -->
+    <div class="close-navigation-frame">
+      <button class="btn-close-circle" (click)="goBack()">
+        <svg class="x-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Main Title Section (Frame 1) -->
+    <div class="main-title-box">
+      <h1 class="heading-1">Your personal <span class="ai-highlight">AI</span> study coach</h1>
+      <p class="heading-sub">Get answers. Understand better.<br>Improve every day.</p>
+    </div>
+
+    <!-- Frame 30: Top Features Card (Transparent background) -->
+    <div class="features-card-box transparent-box">
+      <!-- Item 1: Upload any question -->
+      <div class="feature-row">
+        <div class="icon-circle-purple">
+          <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+        </div>
+        <div class="feature-text-col">
+          <span class="feat-title">Upload any question</span>
+          <span class="feat-desc">Get instant answers in seconds</span>
+        </div>
+      </div>
+
+      <!-- Item 2: Learn with AI tutor -->
+      <div class="feature-row">
+        <div class="icon-circle-purple">
+          <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div class="feature-text-col">
+          <span class="feat-title">Learn with AI tutor</span>
+          <span class="feat-desc">Step-by-step explanations</span>
+        </div>
+      </div>
+
+      <!-- Item 3: Track your progress -->
+      <div class="feature-row">
+        <div class="icon-circle-purple">
+          <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <div class="feature-text-col">
+          <span class="feat-title">Track your progress</span>
+          <span class="feat-desc">Know where you stand</span>
+        </div>
+      </div>
+
+      <!-- Item 4: Ace your exams -->
+      <div class="feature-row">
+        <div class="icon-circle-purple">
+          <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        </div>
+        <div class="feature-text-col">
+          <span class="feat-title">Ace your exams</span>
+          <span class="feat-desc">Practice, tests & smart revision</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 31: Bottom White Unlimited Access Card -->
+    <div class="unlocked-card-box">
+      <div class="unlocked-header-row">
+        <svg class="sparkles-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+        <div class="unlocked-header-col">
+          <span class="unlocked-title">Everything you need to succeed</span>
+          <span class="unlocked-desc">Unlimited access to all features</span>
+        </div>
+      </div>
+
+      <!-- Frame 32: Inner Violet Box -->
+      <div class="violet-inner-box">
+        <div class="violet-left-col">
+          <div class="violet-item">
+            <div class="icon-circle-white"><svg class="small-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+            <div class="violet-text-col">
+              <span class="v-title"><strong>₹49</strong> for 7 days</span>
+              <span class="v-desc">Full access</span>
+            </div>
+          </div>
+          <div class="v-line"></div>
+          <div class="violet-item">
+            <div class="icon-circle-white"><svg class="small-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            <div class="violet-text-col">
+              <span class="v-title"><strong>₹499</strong> /month</span>
+              <span class="v-desc">Cancel anytime</span>
+            </div>
+          </div>
+        </div>
+        <div class="violet-right-col">
+          <img src="assets/backpack_books.png" alt="Bag" class="mascot-badge-img">
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 14: Actions Footer Button & Trust Badges -->
+    <div class="bottom-actions-frame">
+      <!-- Button -->
+      <div class="btn-container">
+        <ion-button class="btn-start-trial" (click)="startSubscription()" [disabled]="isLoading">
+          <span *ngIf="!isLoading" class="btn-content">Start 7– Day Trial <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCFBFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+          <div class="spinner" *ngIf="isLoading"></div>
+        </ion-button>
+        <span class="trial-subtext">Full access. Cancel anytime.</span>
+      </div>
+
+      <!-- Frame 35: 3 Trust Badges Row -->
+      <div class="trust-badges-row">
+        <!-- Badge 1: Safe & Secure -->
+        <div class="trust-badge">
+          <svg class="trust-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span class="trust-title">Safe & Secure</span>
+          <span class="trust-desc">Data protected</span>
+        </div>
+
+        <div class="vertical-divider"></div>
+
+        <!-- Badge 2: Loved by Parents -->
+        <div class="trust-badge">
+          <svg class="trust-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span class="trust-title">Loved by Parents</span>
+          <span class="trust-desc">1M+ families</span>
+        </div>
+
+        <div class="vertical-divider"></div>
+
+        <!-- Badge 3: 7-Day Guarantee -->
+        <div class="trust-badge">
+          <svg class="trust-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span class="trust-title">7-Day Guarantee</span>
+          <span class="trust-desc">Get refund</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

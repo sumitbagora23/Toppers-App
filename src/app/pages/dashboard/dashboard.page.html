@@ -1,0 +1,256 @@
+<ion-content [fullscreen]="true">
+  <div class="dashboard-outer-container">
+    
+    <!-- Frame 66: Top Header Purple Gradient Block -->
+    <div class="header-purple-block">
+      <!-- Frame 4: User row info -->
+      <div class="header-user-row">
+        <div class="avatar-circle">
+          <img src="assets/robot_mascot.png" alt="Avatar" class="avatar-img" onerror="this.src='assets/logo.png'">
+        </div>
+        <!-- Frame 13 -->
+        <div class="greeting-col">
+          <span class="welcome-text">Welcome back,</span>
+          <h2 class="user-name">{{ userName || 'Aarav' }}👋</h2>
+        </div>
+      </div>
+      
+      <!-- Frame 52: Rank & Streak Card -->
+      <div class="rank-streak-card">
+        <!-- Frame 50 & 51 -->
+        <div class="rank-left">
+          <div class="star-circle">
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#F8BC2C" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <div class="rank-text-col">
+            <span class="rank-label">You’re in</span>
+            <span class="rank-value">Top 20% of Class {{ userGrade }}</span>
+          </div>
+        </div>
+        
+        <!-- Streak Column Badge -->
+        <div class="streak-circle-badge">
+          <div class="streak-count-row">
+            <span class="fire-emoji">🔥</span>
+            <span class="streak-num">5</span>
+          </div>
+          <span class="streak-label">Streak</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personalized Study Plan Card (Unlocked) -->
+    <div class="study-plan-card unlocked-plan" *ngIf="isPremium && studyPlanReport">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <span class="card-badge">📅 ACTIVE STUDY PLAN</span>
+        <span class="card-badge" style="background: rgba(9, 169, 9, 0.08); color: #09A909;">{{ studyPlanReport.performanceLevel }}</span>
+      </div>
+      
+      <h3 style="margin-bottom: 12px;">Goal: Clear Prelims Cutoff ({{ studyPlanReport.expectedCutoff }}/100)</h3>
+      
+      <!-- Metrics row -->
+      <div class="progress-bar-container" style="background: #FAF8FF; padding: 12px; border-radius: 16px; margin: 10px 0;">
+        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #1C1C28; margin-bottom: 4px;">
+          <span>Your Quiz Score:</span>
+          <span style="color: #7E45F1;">{{ studyPlanReport.prelimsScore }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #1C1C28;">
+          <span>Gap to Cutoff:</span>
+          <span [style.color]="studyPlanReport.gapToClear > 0 ? '#F44336' : '#09A909'">
+            {{ studyPlanReport.gapToClear > 0 ? studyPlanReport.gapToClear + ' marks' : 'Cleared! 🎉' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="daily-task-box">
+        <span class="task-label">AI INSIGHT</span>
+        <h4 class="task-title" style="font-size: 14px; line-height: 18px; color: #666680; font-weight: 500;">
+          "{{ studyPlanReport.keyInsight }}"
+        </h4>
+        
+        <span class="task-label" style="margin-top: 10px; display: inline-block;">DAILY STUDY TARGETS</span>
+        <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; font-weight: 600; color: #1C1C28;">
+          <span>✏️ {{ studyPlanReport.studyPlan.dailyQuestions }} daily questions</span>
+          <span>⏳ {{ studyPlanReport.studyPlan.revisionHours }}h revision</span>
+          <span>📝 {{ studyPlanReport.studyPlan.mockTestsPerWeek }} mock/week</span>
+        </div>
+
+        <p class="task-desc" style="margin-top: 12px; font-style: italic; color: #7E45F1; font-weight: 600;">
+          {{ studyPlanReport.recommendation }}
+        </p>
+
+        <div class="task-actions">
+          <ion-button fill="solid" color="primary" class="btn-start" (click)="goToTutorChat()">
+            Ask AI Tutor 🚀
+          </ion-button>
+          <ion-button fill="outline" class="btn-quiz" (click)="goToQuiz()">
+            Try Quiz
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personalized Study Plan Card (Locked) -->
+    <div class="study-plan-card locked-plan" *ngIf="!isPremium" (click)="goToPaywall()">
+      <div class="card-header">
+        <span class="card-badge locked-badge">🔒 LOCKED</span>
+        <h3>Personalized Study Plan</h3>
+      </div>
+      <p class="locked-desc">Unlock a custom study plan tailored to your weak areas in class {{ userGrade }} and boost your grades.</p>
+      <ion-button fill="solid" class="btn-unlock-gold" (click)="goToPaywall()">
+        Unlock Study Plan ✨
+      </ion-button>
+    </div>
+
+    <!-- Frame 69: Featured Action Grid -->
+    <div class="action-grid-block">
+      <!-- Frame 68: Scan & Solve | Voice Tutor -->
+      <div class="two-cards-row">
+        <!-- Card 1: Scan & Solve -->
+        <div class="action-card-white" (click)="goToTutorChat()">
+          <div class="icon-circle-purple">
+            <!-- lucide/camera -->
+            <svg class="action-card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+          </div>
+          <div class="action-card-texts">
+            <span class="action-card-title">Scan & Solve</span>
+            <span class="action-card-desc">Snap any question</span>
+          </div>
+        </div>
+        
+        <!-- Card 2: Voice Tutor -->
+        <div class="action-card-purple" (click)="goToTutorChat()">
+          <!-- Overlapping decorative circle background -->
+          <div class="deco-circle"></div>
+          <div class="icon-circle-translucent">
+            <!-- lucide/mic -->
+            <svg class="action-card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+          </div>
+          <div class="action-card-texts">
+            <span class="action-card-title text-white">Voice Tutor</span>
+            <span class="action-card-desc text-white-70">Ask out loud</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Stuck on something full card -->
+      <div class="stuck-full-card" (click)="goToTutorChat()">
+        <div class="stuck-left">
+          <img src="assets/robot_mascot.png" alt="Tutor" class="stuck-bot-img" onerror="this.src='assets/logo.png'">
+          <div class="stuck-text-col">
+            <span class="stuck-title">Stuck on something?</span>
+            <span class="stuck-desc">Ask me anything - I’ll explain step by step.</span>
+          </div>
+        </div>
+        <button class="stuck-arrow-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Frame 76: Explore Section -->
+    <div class="explore-section-frame">
+      <h2 class="section-title">Explore</h2>
+      <div class="explore-grid">
+        <!-- Ask AI Tutor -->
+        <div class="explore-card" (click)="goToTutorChat()">
+          <div class="explore-icon-circle bg-purple-10">
+            <!-- lucide/bot-message-square -->
+            <svg class="explore-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10v4a2 2 0 0 1-2 2h-1a2 2 0 0 0-2 2v1a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2v-4A10 10 0 0 1 12 2z"></path><path d="M8 9h.01"></path><path d="M16 9h.01"></path><path d="M9 13h6"></path></svg>
+          </div>
+          <div class="explore-texts">
+            <span class="explore-title">Ask AI Tutor</span>
+            <span class="explore-desc">Chat your doubts</span>
+          </div>
+        </div>
+        
+        <!-- Learn Topics -->
+        <div class="explore-card" (click)="goToSubjectSelection()">
+          <div class="explore-icon-circle bg-green-10">
+            <!-- lucide/book-open -->
+            <svg class="explore-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          </div>
+          <div class="explore-texts">
+            <span class="explore-title">Learn Topics</span>
+            <span class="explore-desc">Study modules</span>
+          </div>
+        </div>
+        
+        <!-- Practice Tests -->
+        <div class="explore-card" (click)="goToQuiz()">
+          <div class="explore-icon-circle bg-orange-10">
+            <!-- lucide/clipboard-check -->
+            <svg class="explore-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FF9800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+          </div>
+          <div class="explore-texts">
+            <span class="explore-title">Practice Tests</span>
+            <span class="explore-desc">Exam ready</span>
+          </div>
+        </div>
+        
+        <!-- Achievements -->
+        <div class="explore-card" (click)="goToQuiz()">
+          <div class="explore-icon-circle bg-red-10">
+            <!-- lucide/trophy -->
+            <svg class="explore-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#F44336" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path><path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"></path></svg>
+          </div>
+          <div class="explore-texts">
+            <span class="explore-title">Achievements</span>
+            <span class="explore-desc">Earn stars</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 79: Your Subjects Section -->
+    <div class="subjects-section-frame">
+      <h2 class="section-title">Your Subjects</h2>
+      <div class="subjects-horizontal-list">
+        
+        <!-- Dynamic list of all selected subjects -->
+        <div class="subject-mini-card" *ngFor="let sub of selectedSubjects">
+          <div class="sub-mini-icon-circle" [ngClass]="getSubjectColorClass(sub)">
+            <span class="sub-emoji">{{ getSubjectEmoji(sub) }}</span>
+          </div>
+          <span class="sub-mini-name">{{ sub }}</span>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Frame 70: Bottom Navigation Bar -->
+    <div class="bottom-navigation-bar">
+      <!-- Home -->
+      <button class="nav-tab active">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span class="nav-label">Home</span>
+      </button>
+      
+      <!-- Learn -->
+      <button class="nav-tab" (click)="goToSubjectSelection()">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span class="nav-label">Learn</span>
+      </button>
+      
+      <!-- Centered Mic Button -->
+      <div class="centered-mic-button-box">
+        <button class="mic-floating-btn" (click)="goToTutorChat()">
+          <svg class="mic-floating-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+        </button>
+      </div>
+      
+      <!-- Progress -->
+      <button class="nav-tab" (click)="goToQuizResults()">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span class="nav-label">Progress</span>
+      </button>
+      
+      <!-- Profile -->
+      <button class="nav-tab" (click)="goToProfile()">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        <span class="nav-label">Profile</span>
+      </button>
+    </div>
+
+  </div>
+</ion-content>

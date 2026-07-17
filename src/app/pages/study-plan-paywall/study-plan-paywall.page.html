@@ -1,0 +1,123 @@
+<ion-content [fullscreen]="true" scroll-y="true">
+  <div class="paywall-outer-container">
+    
+    <!-- Frame 4: Top Close Navigation Button -->
+    <div class="close-navigation-frame">
+      <button class="btn-close-circle" (click)="goBack()">
+        <svg class="x-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#666680" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Frame 45: Content Container -->
+    <div class="content-wrapper-block">
+      
+      <!-- Frame 41: Title Header -->
+      <div class="title-frame">
+        <div class="badge-row">
+          <!-- lucide/sparkles -->
+          <svg class="sparkles-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path><path d="M5 3v4"></path><path d="M19 17v4"></path><path d="M3 5h4"></path><path d="M17 19h4"></path></svg>
+          <span class="badge-text">PERSONALISED FOR YOU</span>
+        </div>
+        <h1 class="main-title">Your <span class="purple-text">study plan</span> is ready</h1>
+        <p class="main-desc">Built from your Grade {{ userGrade }} quiz. Focused on what will move your score the fastest.</p>
+      </div>
+
+      <!-- Frame 17: Goal Box Card (Matching Image 1 exactly with 3 pill boxes inside) -->
+      <div class="goal-card-box">
+        <div class="goal-header-row">
+          <div class="goal-icon-circle">
+            <!-- lucide/trending-up -->
+            <svg class="trending-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FBF9FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+          </div>
+          <div class="goal-title-col">
+            <span class="goal-tag">YOUR GOAL</span>
+            <span class="goal-text">Reach 80% in 30 days</span>
+          </div>
+        </div>
+        
+        <!-- 3 Metrics in Lighter Violet Pill Boxes -->
+        <div class="goal-metrics-row">
+          <!-- Today -->
+          <div class="goal-metric-pill">
+            <span class="metric-value">{{ score }}/{{ total }}</span>
+            <span class="metric-label">TODAY</span>
+          </div>
+          
+          <!-- Weekly Topics -->
+          <div class="goal-metric-pill">
+            <span class="metric-value">+5</span>
+            <span class="metric-label">TOPICS/WK</span>
+          </div>
+          
+          <!-- Target Goal -->
+          <div class="goal-metric-pill">
+            <span class="metric-value">80%</span>
+            <span class="metric-label">GOAL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 48: Your Improvement Areas (Matching Image 1) -->
+      <div class="improvement-section-frame">
+        <h2 class="improvement-title">YOUR IMPROVEMENT AREARS</h2>
+        
+        <div class="improvement-card">
+          <div class="card-left-side">
+            <div class="target-circle">
+              <!-- lucide/target -->
+              <svg class="target-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            </div>
+            <div class="card-details-col">
+              <span class="details-title">{{ focusSubjects }}</span>
+              <span class="details-desc">Currently 0% · targeted daily practice</span>
+            </div>
+          </div>
+          
+          <div class="focus-pill-badge">
+            <span class="focus-text">Focus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 31: What You'll Unlock Checklist (Matching Image 1) -->
+      <div class="unlocked-checklist-box">
+        <div class="checklist-header">
+          <!-- lucide/book-open -->
+          <svg class="book-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          <span class="checklist-header-title">What you'll unlock</span>
+        </div>
+        
+        <div class="checklist-rows">
+          <div class="checklist-item">
+            <div class="check-circle"><svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <span class="item-text">Daily lessons on your weak topics</span>
+          </div>
+          <div class="checklist-item">
+            <div class="check-circle"><svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <span class="item-text">AI voice tutor for instant doubts</span>
+          </div>
+          <div class="checklist-item">
+            <div class="check-circle"><svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <span class="item-text">Weekly practice tests & progress reports</span>
+          </div>
+          <div class="checklist-item">
+            <div class="check-circle"><svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <span class="item-text">Parent updates as you improve</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Frame 61: Actions Footer Pricing & Button (Matching Image 1) -->
+    <div class="footer-actions-frame">
+      <span class="pricing-headline-text"><strong>₹49</strong> then ₹499/ month · Cancel anytime</span>
+      <ion-button class="btn-unlock-plan" (click)="startSubscription()" [disabled]="isLoading">
+        <span *ngIf="!isLoading" class="btn-content">Unlock my study plan <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCFBFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+        <div class="spinner" *ngIf="isLoading"></div>
+      </ion-button>
+      <span class="footer-guarantee-text">Full access · Loved by 1M+ families</span>
+    </div>
+
+  </div>
+</ion-content>

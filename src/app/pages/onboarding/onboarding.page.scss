@@ -1,0 +1,218 @@
+ion-content {
+  --background: linear-gradient(180deg, #FBF9FF 0%, #F9F5EA 100%) !important;
+}
+
+.onboarding-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  padding: 24px 24px calc(20px + env(safe-area-inset-bottom)) 24px;
+  box-sizing: border-box;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  width: 100%;
+}
+
+.step-indicator {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  color: #666680;
+}
+
+.skip-btn {
+  background: none;
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #666680;
+  cursor: pointer;
+  padding: 0;
+}
+
+.slide-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.illustration-container {
+  width: 256px;
+  height: 256px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 40px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.trophy-bg {
+  background: linear-gradient(180deg, rgba(248, 189, 44, 0.18) 0%, rgba(248, 189, 44, 0) 100%);
+}
+
+.robot-bg {
+  background: linear-gradient(180deg, #E6DCF8 0%, rgba(230, 220, 248, 0) 100%);
+}
+
+.phone-bg {
+  background: linear-gradient(180deg, #E0ECE4 0%, rgba(224, 236, 228, 0) 100%);
+}
+
+.illustration-emoji {
+  font-size: 96px;
+  z-index: 2;
+}
+
+.illustration-img {
+  width: 224px;
+  height: 224px;
+  object-fit: contain;
+  filter: drop-shadow(0px 9px 7px rgba(0, 0, 0, 0.1));
+  z-index: 2;
+}
+
+.glowing-orb {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  filter: blur(20px);
+  opacity: 0.15;
+  top: 0;
+  left: 0;
+}
+
+.trophy-bg .glowing-orb { background-color: #f8bd2c; }
+.robot-bg .glowing-orb { background-color: #7332e9; }
+.phone-bg .glowing-orb { background-color: #E0ECE4; }
+
+.text-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 14px;
+  width: 334px;
+  text-align: center;
+}
+
+.slide-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 38px;
+  color: #191731;
+  margin: 0;
+  width: 334px;
+}
+
+.slide-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #666680;
+  margin: 0;
+  width: 334px;
+}
+
+.footer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.dot-indicators {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: 8px;
+  margin-bottom: 24px;
+}
+
+.dot-indicators span {
+  width: 8px;
+  height: 8px;
+  background-color: rgba(115, 50, 233, 0.25);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.dot-indicators span.active {
+  width: 28px;
+  height: 8px;
+  background-color: #7332E9;
+  border-radius: 100px;
+}
+
+.btn-next {
+  width: 100%;
+  --background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+  --border-radius: 28px;
+  --box-shadow: 0px 10px 40px -12px rgba(108, 63, 200, 0.18);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  height: 56px;
+  margin: 0;
+  text-transform: none;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-height: 740px) {
+  .illustration-container {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 20px;
+    border-radius: 30px;
+  }
+  .illustration-img {
+    width: 150px;
+    height: 150px;
+  }
+  .text-content {
+    gap: 8px;
+    width: 100%;
+  }
+  .slide-title {
+    font-size: 22px;
+    line-height: 28px;
+    width: 100%;
+  }
+  .slide-text {
+    font-size: 13px;
+    line-height: 18px;
+    width: 100%;
+  }
+  .dot-indicators {
+    margin-bottom: 12px;
+  }
+  .btn-next {
+    height: 48px;
+    font-size: 14px;
+  }
+}
