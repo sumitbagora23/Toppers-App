@@ -25,6 +25,12 @@ export class AuthPage {
 
   VALID_OTP: number | null = null;
 
+  // Play Store review account. This number skips the SMS gateway and accepts
+  // REVIEW_OTP only. Remove alongside FirebaseService.REVIEW_PHONE once review
+  // is complete.
+  private readonly REVIEW_PHONE = FirebaseService.REVIEW_PHONE;
+  private readonly REVIEW_OTP = '000000';
+
   constructor(
     private router: Router,
     private firebaseService: FirebaseService,
@@ -63,6 +69,17 @@ export class AuthPage {
     }
 
     this.isLoading = true;
+
+    // Review account: no SMS is sent; verifyOtp() accepts REVIEW_OTP for this number only.
+    if (this.phoneNumber === this.REVIEW_PHONE) {
+      this.VALID_OTP = null;
+      this.isLoading = false;
+      this.showOtp = true;
+      this.startResendTimer();
+      this.showToast('Verification code sent to your phone!', 'success');
+      this.cdr.detectChanges();
+      return;
+    }
 
     // 1. Generate a random 6-digit OTP
     this.VALID_OTP = Math.floor(100000 + Math.random() * 900000);
@@ -189,8 +206,10 @@ export class AuthPage {
 
     this.isLoading = true;
 
+    const isReviewLogin = this.phoneNumber === this.REVIEW_PHONE && otp === this.REVIEW_OTP;
+
     // Check if the code matches the generated code
-    if (this.VALID_OTP && otp === this.VALID_OTP.toString()) {
+    if (isReviewLogin || (this.VALID_OTP && otp === this.VALID_OTP.toString())) {
       // Sign in anonymously to Firebase to authenticate the database session
       try {
         if (this.firebaseService.getIsInitialized()) {

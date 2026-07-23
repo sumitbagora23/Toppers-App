@@ -16,6 +16,7 @@ import {
 } from 'firebase/firestore';
 import { getAuth, Auth } from 'firebase/auth';
 import { environment } from '../../environments/environment';
+import { FacebookAnalytics } from '@capgo/capacitor-facebook-analytics';
 
 @Injectable({
   providedIn: 'root'
@@ -25,6 +26,42 @@ export class FirebaseService {
   private db!: Firestore;
   private auth!: Auth;
   private isInitialized = false;
+
+  // Play Store review account. Signs in with a fixed OTP (see AuthPage) and is
+  // always treated as an active subscriber so reviewers can reach every feature
+  // without paying. Remove this and REVIEW_OTP once review is complete.
+  static readonly REVIEW_PHONE = '9999999999';
+
+  isReviewAccount(phone: string | null | undefined): boolean {
+    return phone === FirebaseService.REVIEW_PHONE;
+  }
+
+  private buildReviewProfile() {
+    return {
+      phone: FirebaseService.REVIEW_PHONE,
+      name: 'Play Reviewer',
+      board: 'CBSE',
+      grade: '10',
+      subjects: ['Mathematics', 'Science', 'English'],
+      quiz: { lastQuizAttempt: new Date().toISOString(), lastQuizCorrect: 4, lastQuizTotal: 5 },
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  private buildReviewSubscription() {
+    const endDate = new Date();
+    endDate.setFullYear(endDate.getFullYear() + 10);
+    return {
+      status: 'active',
+      isTrial: false,
+      paymentId: 'play-review-comp',
+      endDate: endDate.toISOString(),
+      subscriptionEndDate: endDate.toISOString(),
+      trialEndDate: null,
+      hasUsedTrial: false,
+      updatedAt: new Date().toISOString()
+    };
+  }
 
   constructor() {
     try {
@@ -59,6 +96,14 @@ export class FirebaseService {
   setCurrentUserPhone(phone: string): void {
     localStorage.setItem('topper_user_phone', phone);
     localStorage.setItem('userNumber', phone);
+
+    // Pages that read these flags directly still see the review account as paid
+    // on a fresh device, where nothing has been cached yet.
+    if (this.isReviewAccount(phone)) {
+      localStorage.setItem('topper_premium_paid', 'true');
+      localStorage.setItem('topper_subscription', JSON.stringify(this.buildReviewSubscription()));
+      localStorage.setItem('topper_user_profile', JSON.stringify(this.buildReviewProfile()));
+    }
   }
 
   // Clear session
@@ -97,6 +142,10 @@ export class FirebaseService {
   async getUserProfile(): Promise<any | null> {
     const phone = this.getCurrentUserPhone();
     if (!phone) return null;
+
+    if (this.isReviewAccount(phone)) {
+      return this.buildReviewProfile();
+    }
 
     // Try local storage first for quick response
     const localProfile = localStorage.getItem('topper_user_profile');
@@ -355,6 +404,10 @@ export class FirebaseService {
 
   // Fetch updated subscription detail
   async getUserSubscription(phone: string, forceRefresh = false): Promise<any | null> {
+    if (this.isReviewAccount(phone)) {
+      return this.buildReviewSubscription();
+    }
+
     // Check local storage first
     if (!forceRefresh) {
       const localSub = localStorage.getItem('topper_subscription');
@@ -709,5 +762,16 @@ Provide a concise, encouraging study plan summary (max 3 sentences) explaining t
     const fallbackEval = `You achieved an overall readiness of ${mockData.overallReadiness}%. Your confidence score is at ${mockData.confidence}%. Action items: Focus on strengthening your logic in the weakest areas, and practice 10 structured questions daily.`;
     localStorage.setItem('topper_mock_ai_evaluation', fallbackEval);
     return fallbackEval;
+  }
+
+  async logPurchaseEvent(amount: number, currency: string) {
+    try {
+      await FacebookAnalytics.logPurchase({
+        amount: amount,
+        currency: currency
+      });
+    } catch (error) {
+      console.error('❌ FB Purchase event failed:', error);
+    }
   }
 }

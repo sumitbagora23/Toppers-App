@@ -173,7 +173,9 @@ export class ReportPaywallPage implements OnInit {
       
       const successMessage = 'Mock Test Study Plan unlocked successfully!';
       this.showToast(successMessage, 'success');
- 
+
+      await this.firebaseService.logPurchaseEvent(49.00, 'INR');
+
       // Redirect user to the plan-tab (which redirects to dashboard)
       this.router.navigate(['/plan-tab']);
     } catch (e) {

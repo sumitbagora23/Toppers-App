@@ -188,8 +188,8 @@ export class PaywallPage implements OnInit {
       this.showToast(successMessage, 'success');
       
       // 4. Log Purchase Analytics (FB/mock)
-      console.log(`[Analytics] Logging purchase event for amount: ${amount} INR`);
- 
+      await this.firebaseService.logPurchaseEvent(amount, 'INR');
+
       // 5. Redirect the user
       this.redirectUser();
     } catch (error) {

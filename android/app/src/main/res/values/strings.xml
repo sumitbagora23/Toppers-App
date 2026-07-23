@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">topper</string>
     <string name="title_activity_main">topper</string>
-    <string name="package_name">io.ionic.starter</string>
-    <string name="custom_url_scheme">io.ionic.starter</string>
+    <string name="package_name">com.houseoftech.topper</string>
+    <string name="custom_url_scheme">com.houseoftech.topper</string>
+    <string name="facebook_app_id">1671041327344548</string>
+    <string name="facebook_client_token">378afb47efffbb64e81299cae56dd327</string>
 </resources>
