@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Your Payment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #FBF9FF 0%, #F9F5EA 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+      color: #191731;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 30px rgba(126, 69, 241, 0.08);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    p {
+      font-size: 14px;
+      line-height: 20px;
+      color: #666680;
+      margin: 0 0 24px 0;
+    }
+    .btn-pay {
+      background: linear-gradient(99.3deg, #7E45F1 0%, #5C20D2 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(126, 69, 241, 0.2);
+      transition: transform 0.15s ease;
+      display: none; /* Shown only if auto-popup fails or is closed */
+    }
+    .btn-pay:active {
+      transform: scale(0.98);
+    }
+    .spinner {
+      border: 4px solid rgba(126, 69, 241, 0.1);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border-left-color: #7E45F1;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .success-container {
+      display: none;
+    }
+    .success-icon {
+      color: #09A909;
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+  </style>
+  <!-- Razorpay Web Checkout JS SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <div class="card" id="payment-card">
+    <div id="loading-container">
+      <img src="logo.png" alt="Logo" class="logo" onerror="this.src='../assets/logo.png'">
+      <h1>Initiating Secure Payment</h1>
+      <div class="spinner"></div>
+      <p id="status-text">Connecting to Razorpay secure checkout...</p>
+      <button class="btn-pay" id="pay-btn" onclick="openCheckout()">Pay Now</button>
+    </div>
+
+    <div id="success-container" class="success-container">
+      <div class="success-icon">✓</div>
+      <h1>Payment Successful!</h1>
+      <p>Your subscription is being activated. You can now close this browser tab and return to the Topper app.</p>
+    </div>
+  </div>
+
+  <script>
+    // Get query parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const amount = parseInt(urlParams.get('amount') || '49');
+    const description = urlParams.get('description') || 'Monthly Subscription';
+    const name = urlParams.get('name') || 'Student';
+    const email = urlParams.get('email') || 'student@topper.edu';
+    const contact = urlParams.get('contact') || '';
+    const subscriptionId = urlParams.get('subscription_id') || '';
+    const key = urlParams.get('key') || 'rzp_test_T8EhmZxWcNhEgt';
+
+    let rzp;
+
+    function openCheckout() {
+      const options = {
+        key: key,
+        name: 'Toppers Ai Tutor',
+        description: description,
+        image: '../assets/logo.png',
+        prefill: {
+          name: name,
+          email: email,
+          contact: contact
+        },
+        theme: {
+          color: '#7E45F1'
+        },
+        handler: function(response) {
+          if (response && response.razorpay_payment_id) {
+            document.getElementById('loading-container').style.display = 'none';
+            document.getElementById('success-container').style.display = 'block';
+            
+            // Wait 2 seconds and close window if possible
+            setTimeout(() => {
+              window.close();
+            }, 3000);
+          }
+        },
+        modal: {
+          ondismiss: function() {
+            document.getElementById('status-text').innerText = 'Payment was not completed. You can try again below.';
+            document.getElementById('pay-btn').style.display = 'block';
+          }
+        }
+      };
+
+      if (subscriptionId && !subscriptionId.startsWith('mock_sub_')) {
+        options.subscription_id = subscriptionId;
+      } else {
+        options.amount = amount * 100;
+        options.currency = 'INR';
+      }
+
+      try {
+        rzp = new Razorpay(options);
+        rzp.open();
+      } catch (err) {
+        document.getElementById('status-text').innerText = 'Failed to load checkout: ' + err.message;
+        document.getElementById('pay-btn').style.display = 'block';
+      }
+    }
+
+    // Auto open checkout on page load
+    window.onload = function() {
+      setTimeout(openCheckout, 1000);
+    };
+  </script>
+</body>
+</html>

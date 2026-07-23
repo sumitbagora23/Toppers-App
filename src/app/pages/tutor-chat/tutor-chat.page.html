@@ -6,53 +6,120 @@
       <button class="back-btn" (click)="goBack()">
         <svg class="back-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
       </button>
-      <span class="header-title">AI Voice Tutor</span>
+      <span class="header-title">
+        {{ activeMode === 'voice' ? 'AI Voice Tutor' : activeMode === 'scan' ? 'Scan & Solve' : 'Ask AI Tutor' }}
+      </span>
     </div>
 
     <!-- Frame 81: Center Mascot & Status Message -->
     <div class="mascot-block">
       <img src="assets/robot_mascot.png" alt="Mascot" class="robot-img" onerror="this.src='assets/logo.png'">
-      <h1 class="mascot-status">{{ currentState === 'idle' ? 'Tap the mic and ask anything' : 'Listening...' }}</h1>
+      <h1 class="mascot-status">
+        <ng-container *ngIf="currentState === 'idle'">
+          {{ activeMode === 'voice' ? 'Tap the mic and ask anything' : activeMode === 'scan' ? 'Upload or snap a picture of a question' : 'Type your doubt below' }}
+        </ng-container>
+        <ng-container *ngIf="currentState === 'listening'">
+          Listening...
+        </ng-container>
+        <ng-container *ngIf="currentState === 'responding'">
+          Thinking...
+        </ng-container>
+      </h1>
     </div>
 
     <!-- Interactive Dialogue Bubbles Stack -->
-    <div class="dialogue-stack">
-      <!-- Frame 83: User Voice Query Bubble -->
+    <div class="dialogue-stack" *ngIf="imagePreviewUrl || userQueryText || aiResponseText">
+      <!-- Scanned Image Preview -->
+      <div class="scanned-image-preview-card" *ngIf="imagePreviewUrl" style="position: relative; width: 100%; max-width: 240px; margin: 10px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); background: #000; display: flex; flex-direction: column;">
+        <img [src]="imagePreviewUrl" alt="Scanned Question" style="width: 100%; max-height: 160px; object-fit: contain;">
+        <button (click)="clearImage()" style="background: rgba(0, 0, 0, 0.7); color: #FFF; border: none; padding: 8px; font-size: 12px; font-weight: bold; cursor: pointer; width: 100%;">✕ Remove</button>
+      </div>
+
+      <!-- Frame 83: User Voice/Text Query Bubble -->
       <div 
         class="user-query-bubble" 
-        *ngIf="currentState === 'listening' || currentState === 'responding'">
-        <p class="bubble-text">{{ userQueryText || 'Why does the moon change its shape every night?' }}</p>
+        *ngIf="userQueryText">
+        <p class="bubble-text">{{ userQueryText }}</p>
       </div>
 
       <!-- Frame 84: AI Detailed Explanation Card -->
       <div 
         class="ai-response-card" 
-        *ngIf="currentState === 'responding' && aiResponseText">
-        <p class="response-text">{{ aiResponseText }}</p>
+        *ngIf="aiResponseText || currentState === 'responding'">
+        <p class="response-text" *ngIf="currentState === 'responding' && !aiResponseText">Thinking...</p>
+        <p class="response-text" *ngIf="aiResponseText">{{ aiResponseText }}</p>
       </div>
     </div>
 
-    <!-- Frame 82 & 85: Bottom Control Mic/Stop Trigger Buttons -->
+    <!-- Frame 82 & 85: Bottom Dynamic Control Mic/Stop/Upload/Chat Trigger Buttons -->
     <div class="controls-block">
-      <!-- Listening State: Stop button -->
-      <button 
-        *ngIf="currentState === 'listening'"
-        type="button" 
-        class="btn-stop" 
-        (click)="stopListening()">
-        <svg class="stop-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="12" height="12" fill="#7E45F1" rx="2"/></svg>
-      </button>
+      
+      <!-- VOICE MODE CONTROLS -->
+      <ng-container *ngIf="activeMode === 'voice'">
+        <!-- Listening State: Stop button -->
+        <button 
+          *ngIf="currentState === 'listening'"
+          type="button" 
+          class="btn-stop" 
+          (click)="stopListening()">
+          <svg class="stop-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="12" height="12" fill="#7E45F1" rx="2"/></svg>
+        </button>
 
-      <!-- Idle / Responding State: Mic button -->
-      <button 
-        *ngIf="currentState !== 'listening'"
-        type="button" 
-        class="btn-mic" 
-        (click)="startListening()">
-        <svg class="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
-      </button>
+        <!-- Idle / Responding State: Mic button -->
+        <button 
+          *ngIf="currentState !== 'listening'"
+          type="button" 
+          class="btn-mic" 
+          (click)="startListening()">
+          <svg class="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+        </button>
 
-      <span class="helper-text">Tap the mic, ask a question, then tap stop</span>
+        <span class="helper-text">Tap the mic, ask a question, then tap stop</span>
+      </ng-container>
+
+      <!-- SCAN MODE CONTROLS -->
+      <ng-container *ngIf="activeMode === 'scan'">
+        <!-- Use btn-mic class to keep original styling -->
+        <button 
+          type="button" 
+          class="btn-mic" 
+          (click)="fileInput.click()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 40px; height: 40px;"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+        </button>
+        
+        <input 
+          type="file" 
+          #fileInput 
+          style="display: none;" 
+          accept="image/*" 
+          (change)="onFileSelected($event)"
+        >
+
+        <span class="helper-text">Tap to snap or upload a question image</span>
+      </ng-container>
+
+      <!-- CHAT MODE CONTROLS -->
+      <ng-container *ngIf="activeMode === 'chat'">
+        <div style="display: flex; flex-direction: row; align-items: center; width: 100%; background: #FFFFFF; border-radius: 28px; padding: 6px 6px 6px 16px; box-sizing: border-box; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15); gap: 10px;">
+          <input 
+            type="text" 
+            [(ngModel)]="textFallbackQuery" 
+            placeholder="Ask Topper anything..." 
+            (keyup.enter)="sendTextQuery()"
+            style="flex: 1; border: none; outline: none; background: transparent; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: #191731; padding: 8px 0;"
+          >
+          <button 
+            type="button" 
+            (click)="sendTextQuery()"
+            style="width: 40px; height: 40px; background: #EFEAFA; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease;"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#7E45F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; transform: translate(1px, -1px);"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+
+        <span class="helper-text">Type your question above and press enter/send</span>
+      </ng-container>
+
     </div>
 
   </div>

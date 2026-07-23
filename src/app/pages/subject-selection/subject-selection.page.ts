@@ -144,13 +144,19 @@ export class SubjectSelectionPage implements OnInit {
     this.isLoading = true;
     try {
       const profile = await this.firebaseService.getUserProfile();
+      const isAlreadyOnboarded = profile && profile.subjects && profile.subjects.length > 0;
+
       if (profile) {
         profile.subjects = this.selectedSubjects;
         profile.stream = this.selectedStream || null;
         await this.firebaseService.saveUserProfile(profile);
       }
       
-      this.router.navigate(['/quiz']);
+      if (isAlreadyOnboarded) {
+        this.router.navigate(['/dashboard']);
+      } else {
+        this.router.navigate(['/quiz']);
+      }
     } catch (err: any) {
       this.showToast(err.message || 'Failed to save subjects.', 'danger');
     } finally {

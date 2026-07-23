@@ -118,12 +118,16 @@ export class DashboardPage implements OnInit {
     }
   }
 
-  goToTutorChat() {
-    this.router.navigate(['/tutor-chat']);
+  goToTutorChat(mode: string = 'voice') {
+    this.router.navigate(['/tutor-chat'], { queryParams: { mode } });
   }
 
   goToQuiz() {
     this.router.navigate(['/quiz']);
+  }
+
+  goToMockTest() {
+    this.router.navigate(['/mock-test']);
   }
 
   goToSubjectSelection() {

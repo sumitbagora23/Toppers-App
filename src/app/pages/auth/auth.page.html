@@ -17,7 +17,7 @@
       <!-- Frame 1: Text Typography Container -->
       <div class="typography-frame">
         <h1 class="heading-enter">Enter Your Phone Number</h1>
-        <p class="description-verify">We'll send a one-time password to verify it's you.</p>
+        <p class="description-verify">We'll send a 6-digit OTP code to verify your phone number.</p>
       </div>
 
       <!-- Frame 19: Input field container -->
@@ -33,6 +33,7 @@
             class="phone-text-input" 
             [(ngModel)]="phoneNumber" 
             maxlength="10"
+            (input)="cleanPhoneNumber()"
             [disabled]="isLoading">
         </div>
       </div>
@@ -49,6 +50,14 @@
           <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 11 2 2 4-4"></path></svg>
           <span class="security-text">Safe & secure. Loved by 1M+ families.</span>
         </div>
+
+        <!-- T&C and Privacy Policy Links -->
+        <div class="auth-terms-policy-frame" style="margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; line-height: 15px; text-align: center; color: #666680; width: 100%;">
+          By continuing, you agree to our 
+          <a href="https://topper-5bbaa.web.app/terms" target="_blank" style="color: #7E45F1; text-decoration: none; font-weight: 600;">Terms & Conditions</a> 
+          & 
+          <a href="https://topper-5bbaa.web.app/privacy" target="_blank" style="color: #7E45F1; text-decoration: none; font-weight: 600;">Privacy Policy</a>
+        </div>
       </div>
     </div>
 
@@ -56,9 +65,9 @@
     <div class="auth-section" *ngIf="showOtp">
       <!-- Frame 1: Text Typography Container -->
       <div class="typography-frame">
-        <h1 class="heading-enter">Verify your number</h1>
+        <h1 class="heading-enter">Verify Phone Number</h1>
         <p class="description-verify">
-          Enter the 6–digit code sent to <br>
+          Enter the 6-digit OTP code sent to <br>
           <span style="display: inline-flex; align-items: center; gap: 8px; margin-top: 4px;">
             <strong class="otp-phone-bold">+91 {{ phoneNumber }}</strong>
             <button class="edit-phone-btn" (click)="editPhoneNumber()" style="background: rgba(126, 69, 241, 0.08); border: none; outline: none; border-radius: 8px; padding: 4px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #7E45F1; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700;">
@@ -101,6 +110,14 @@
         <div class="security-badge-frame">
           <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#09A909" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 11 2 2 4-4"></path></svg>
           <span class="security-text">Your number stays private.</span>
+        </div>
+
+        <!-- T&C and Privacy Policy Links -->
+        <div class="auth-terms-policy-frame" style="margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; line-height: 15px; text-align: center; color: #666680; width: 100%;">
+          By continuing, you agree to our 
+          <a href="https://topper-5bbaa.web.app/terms" target="_blank" style="color: #7E45F1; text-decoration: none; font-weight: 600;">Terms & Conditions</a> 
+          & 
+          <a href="https://topper-5bbaa.web.app/privacy" target="_blank" style="color: #7E45F1; text-decoration: none; font-weight: 600;">Privacy Policy</a>
         </div>
       </div>
     </div>

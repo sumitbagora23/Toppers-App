@@ -50,6 +50,36 @@ export class AuthPage {
     this.cdr.detectChanges();
   }
 
+  cleanPhoneNumber() {
+    let clean = (this.phoneNumber || '').trim();
+
+    // Strip leading '+' or '0' if present
+    if (clean.startsWith('+')) {
+      clean = clean.substring(1);
+    }
+    if (clean.startsWith('0')) {
+      clean = clean.substring(1);
+    }
+
+    // Remove all non-digits
+    clean = clean.replace(/[^0-9]/g, '');
+
+    // If exactly 12 digits starting with 91 (pasted country code), strip '91'
+    if (clean.length === 12 && clean.startsWith('91')) {
+      clean = clean.substring(2);
+    }
+
+    // Enforce that the first digit is 6, 7, 8, or 9
+    if (clean.length > 0) {
+      const firstChar = clean.charAt(0);
+      if (firstChar !== '6' && firstChar !== '7' && firstChar !== '8' && firstChar !== '9') {
+        clean = '';
+      }
+    }
+
+    this.phoneNumber = clean;
+  }
+
   startResendTimer() {
     this.resendCountdown = 50;
     const interval = setInterval(() => {
@@ -63,12 +93,25 @@ export class AuthPage {
   }
 
   async sendOtp() {
-    if (!this.phoneNumber || this.phoneNumber.length < 10) {
+    // Clean spaces and non-digits from input
+    this.cleanPhoneNumber();
+    const cleanPhone = this.phoneNumber;
+
+    if (cleanPhone.length !== 10) {
       this.showToast('Please enter a valid 10-digit mobile number.', 'warning');
       return;
     }
 
+    const firstChar = cleanPhone.charAt(0);
+    if (firstChar !== '6' && firstChar !== '7' && firstChar !== '8' && firstChar !== '9') {
+      this.showToast('Mobile number must start with 6, 7, 8, or 9.', 'warning');
+      return;
+    }
+
     this.isLoading = true;
+
+    // Auto-hide virtual keyboard
+    (document.activeElement as HTMLElement)?.blur();
 
     // Review account: no SMS is sent; verifyOtp() accepts REVIEW_OTP for this number only.
     if (this.phoneNumber === this.REVIEW_PHONE) {
@@ -76,17 +119,17 @@ export class AuthPage {
       this.isLoading = false;
       this.showOtp = true;
       this.startResendTimer();
-      this.showToast('Verification code sent to your phone!', 'success');
+      this.showToast('OTP sent successfully!', 'success');
       this.cdr.detectChanges();
       return;
     }
 
     // 1. Generate a random 6-digit OTP
     this.VALID_OTP = Math.floor(100000 + Math.random() * 900000);
-    console.log("Generated Toppers App SMS OTP:", this.VALID_OTP);
+    console.log("Generated Topper App SMS OTP:", this.VALID_OTP);
 
     // 2. Construct the campaign API URL with the registered "Sarthi app" message
-    const messageText = `Your Sarthi app Login OTP is ${this.VALID_OTP}, Houseoftech`;
+    const messageText = `Your Topper app Login OTP is ${this.VALID_OTP}, Houseoftech`;
     const url = `https://api.voicensms.in/SMSAPI/webresources/CreateSMSCampaignGet?ukey=HxZPLTsT8YOcGGQ472y6eakRR&msisdn=${this.phoneNumber}&language=0&credittype=7&senderid=HOTIPL&templateid=81331&message=${encodeURIComponent(messageText)}&filetype=2`;
 
     // 3. Fire the HTTP request and handle the response
@@ -96,7 +139,7 @@ export class AuthPage {
         this.isLoading = false;
         this.showOtp = true;
         this.startResendTimer();
-        this.showToast('Verification code sent to your phone!', 'success');
+        this.showToast('OTP sent successfully!', 'success');
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -105,7 +148,7 @@ export class AuthPage {
         this.isLoading = false;
         this.showOtp = true;
         this.startResendTimer();
-        this.showToast('Verification code sent to your phone!', 'success');
+        this.showToast('OTP sent successfully!', 'success');
         this.cdr.detectChanges();
       }
     });
@@ -113,7 +156,8 @@ export class AuthPage {
 
   otpInput(event: any, index: number) {
     const input = event.target;
-    let value = (input.value || '').toString().trim();
+    let value = (input.value || '').toString().trim().replace(/[^0-9]/g, '');
+    input.value = value;
     
     // If user pasted or auto-filled multiple digits (like "000000")
     if (value.length > 1) {
@@ -200,11 +244,14 @@ export class AuthPage {
     console.log('Verifying OTP:', otp);
     
     if (otp.length < 6) {
-      this.showToast('Please enter your 6-digit verification code.', 'warning');
+      this.showToast('Please enter your 6-digit OTP code.', 'warning');
       return;
     }
 
     this.isLoading = true;
+
+    // Auto-hide virtual keyboard
+    (document.activeElement as HTMLElement)?.blur();
 
     const isReviewLogin = this.phoneNumber === this.REVIEW_PHONE && otp === this.REVIEW_OTP;
 

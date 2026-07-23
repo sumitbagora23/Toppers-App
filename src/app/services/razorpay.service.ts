@@ -38,6 +38,23 @@ export class RazorpayService {
     subscriptionId?: string,
     isTrial?: boolean
   ): Promise<any> {
+    const isNative = (window as any).Capacitor?.isNative;
+    const rzpKey = environment.razorpayKey || 'rzp_test_T8EhmZxWcNhEgt';
+
+    if (isNative) {
+      const checkoutUrl = `https://topper-5bbaa.web.app/assets/checkout.html?` + 
+        `key=${encodeURIComponent(rzpKey)}` +
+        `&amount=${amount}` +
+        `&description=${encodeURIComponent(description)}` +
+        `&name=${encodeURIComponent(prefill.name || '')}` +
+        `&email=${encodeURIComponent(prefill.email || '')}` +
+        `&contact=${encodeURIComponent(prefill.contact || '')}` +
+        (subscriptionId ? `&subscription_id=${encodeURIComponent(subscriptionId)}` : '');
+      
+      window.open(checkoutUrl, '_system');
+      return { isRedirected: true };
+    }
+
     const isLoaded = await this.loadRazorpayScript();
     if (!isLoaded) {
       throw new Error('Razorpay SDK failed to load. Please check your internet connection.');
@@ -45,8 +62,8 @@ export class RazorpayService {
 
     return new Promise((resolve, reject) => {
       const options: any = {
-        key: 'rzp_test_T8EhmZxWcNhEgt', // Razorpay Test API Key
-        name: 'Toppers Ai Tutor',
+        key: rzpKey,
+        name: 'Topper AI Tutor',
         description: isTrial ? '7-Day Trial - Unlimited Stories' : 'Monthly Subscription - Unlimited Stories',
         image: 'assets/logo.png', // Fallback to asset logo
         prefill: {
